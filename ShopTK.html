@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE ACC — Tài Khoản Bản Quyền</title>
+
+  <!-- Google Fonts: Outfit (Lufga-inspired geometric) + Be Vietnam Pro (Vietnamese UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#040003',
+            ivory: '#F8F5EE',
+            champagne: '#F4E18E',
+            gold: '#D4AF37',
+            goldDeep: '#9E7418',
+            warmGray: '#9C9486',
+          },
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'sans-serif'],
+            display: ['Outfit', 'Be Vietnam Pro', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #050403;
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 92% 94%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        linear-gradient(150deg, #040003 0%, #0D0A06 52%, #050403 100%);
+      background-attachment: fixed;
+      color: #F8F5EE;
+      overflow-x: hidden;
+    }
+
+    /* Unified Luxury Dark-Gold Card Surface */
+    .luxury-card {
+      background: linear-gradient(155deg, #16130E 0%, #0B0907 55%, #120E09 100%);
+      border: 1px solid rgba(244, 225, 142, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(244, 225, 142, 0.12),
+        0 20px 50px -20px rgba(0, 0, 0, 0.85);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .luxury-card:hover {
+      border-color: rgba(244, 225, 142, 0.36);
+      box-shadow:
+        inset 0 1px 0 rgba(244, 225, 142, 0.18),
+        0 22px 55px -20px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Metallic Gold Gradient Accent */
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #FFF3C4 0%, #F4E18E 30%, #D4AF37 70%, #9E7418 100%);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF3C4 0%, #F4E18E 35%, #D4AF37 75%, #B88A24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-pill-active {
+      background: linear-gradient(135deg, #FFF3C4 0%, #F4E18E 35%, #D4AF37 100%);
+      color: #050403;
+      box-shadow: 0 4px 16px -3px rgba(212, 175, 55, 0.42);
+    }
+
+    /* Subtle Dark-Gold Glass Header & Inputs */
+    .luxury-glass {
+      background: linear-gradient(145deg, rgba(22, 19, 14, 0.88) 0%, rgba(11, 9, 7, 0.92) 100%);
+      border: 1px solid rgba(244, 225, 142, 0.18);
+      box-shadow: inset 0 1px 0 rgba(244, 225, 142, 0.1);
+    }
+
+    /* Custom Thin Dark-Gold Scrollbar */
+    .gold-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .gold-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .gold-scroll::-webkit-scrollbar-thumb {
+      background: rgba(244, 225, 142, 0.22);
+      border-radius: 999px;
+    }
+    .gold-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-champagne selection:text-obsidian">
+
+  <!-- =========================================================
+       MAIN SINGLE-SCREEN SHELL
+       Desktop (lg+): h-screen overflow-hidden (fit 1 screen)
+       Mobile/Tablet: natural vertical flow
+  ========================================================== -->
+  <div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col p-3 sm:p-4 lg:p-5 gap-3.5 max-w-[1580px] mx-auto">
+
+    <!-- COMPACT LUXURY TOP HEADER -->
+    <header class="shrink-0 min-h-[58px] flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-4 py-2 rounded-3xl sm:rounded-full luxury-glass backdrop-blur-md">
+      <!-- Left: Minimalist Luxury Brand Mark -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-xl gold-gradient-bg flex items-center justify-center shadow-md shadow-gold/20">
+          <svg class="w-4 h-4 text-obsidian" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base sm:text-lg tracking-wider gold-gradient-text">
+            LUXE ACC
+          </div>
+          <div class="text-[10px] tracking-[0.18em] uppercase text-warmGray -mt-0.5">
+            Tài khoản bản quyền
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Dark-Gold Glass Quick Search -->
+      <div class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 sm:max-w-md relative">
+        <svg class="w-4 h-4 text-champagne/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+        </svg>
+        <input
+          id="globalSearch"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="Tìm nhanh (ChatGPT, Canva, Netflix, VPN...)"
+          class="w-full pl-9 pr-8 py-1.5 rounded-full bg-[#1A1611]/90 border border-champagne/20 text-xs sm:text-sm text-ivory placeholder:text-warmGray/70 focus:outline-none focus:border-champagne/60 focus:bg-[#1E1913] transition"
+        />
+        <button
+          id="clearSearchBtn"
+          onclick="clearSearch()"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-champagne/15 hover:bg-champagne hover:text-obsidian text-champagne flex items-center justify-center transition cursor-pointer"
+          aria-label="Xóa tìm kiếm"
+        >
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Right: Sleek Cart Button -->
+      <div class="order-2 sm:order-3 flex items-center shrink-0">
+        <button
+          onclick="toggleCart(true)"
+          class="flex items-center gap-2 pl-3.5 pr-2 py-1.5 rounded-full bg-[#1A1611] border border-champagne/30 hover:border-champagne/70 active:scale-95 transition cursor-pointer shadow-sm"
+          aria-label="Mở giỏ hàng"
+        >
+          <svg class="w-4 h-4 text-champagne shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span id="topCartTotal" class="font-display text-xs sm:text-sm font-semibold gold-gradient-text">0đ</span>
+          <span id="topCartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full gold-gradient-bg text-obsidian font-display font-bold text-[11px] flex items-center justify-center shadow-sm">
+            0
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         3-COLUMN UNIFIED LUXURY BLACK & GOLD GRID
+         All 3 cards share the exact same dark-gold palette & structure
+    ========================================================== -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-4 flex-1 min-h-0">
+
+      <!-- CARD 01: TÀI KHOẢN AI -->
+      <section class="luxury-card text-ivory rounded-3xl p-4 sm:p-5 flex flex-col min-h-[480px] lg:min-h-0">
+        <!-- 1. Card Header -->
+        <div class="shrink-0 flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded-full gold-gradient-bg font-display text-[11px] font-bold tracking-wider text-obsidian">01</span>
+            <h1 class="font-display text-lg sm:text-xl font-semibold tracking-tight text-ivory">Tài khoản AI</h1>
+          </div>
+          <span id="count-ai" class="px-2.5 py-0.5 rounded-full bg-[#1A1611] border border-champagne/25 font-display text-[11px] font-semibold text-champagne">
+            26
+          </span>
+        </div>
+
+        <!-- 2. Built-in Pill Navbar -->
+        <nav
+          id="nav-ai"
+          class="shrink-0 max-h-[40%] overflow-y-auto gold-scroll flex flex-wrap gap-1.5 pb-3 mb-3 border-b border-champagne/15 pr-1"
+          aria-label="Chọn nền tảng AI"
+        ></nav>
+
+        <!-- 3. Active Platform Info + Packages -->
+        <div id="header-ai" class="shrink-0 flex items-center justify-between gap-2 mb-2.5"></div>
+        <div id="list-ai" class="flex-1 min-h-0 overflow-y-auto gold-scroll pr-1 space-y-2"></div>
+      </section>
+
+      <!-- CARD 02: HỖ TRỢ HỌC TẬP -->
+      <section class="luxury-card text-ivory rounded-3xl p-4 sm:p-5 flex flex-col min-h-[480px] lg:min-h-0">
+        <!-- 1. Card Header -->
+        <div class="shrink-0 flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded-full gold-gradient-bg font-display text-[11px] font-bold tracking-wider text-obsidian">02</span>
+            <h2 class="font-display text-lg sm:text-xl font-semibold tracking-tight text-ivory">Hỗ trợ học tập</h2>
+          </div>
+          <span id="count-study" class="px-2.5 py-0.5 rounded-full bg-[#1A1611] border border-champagne/25 font-display text-[11px] font-semibold text-champagne">
+            25
+          </span>
+        </div>
+
+        <!-- 2. Built-in Pill Navbar -->
+        <nav
+          id="nav-study"
+          class="shrink-0 max-h-[40%] overflow-y-auto gold-scroll flex flex-wrap gap-1.5 pb-3 mb-3 border-b border-champagne/15 pr-1"
+          aria-label="Chọn nền tảng học tập"
+        ></nav>
+
+        <!-- 3. Active Platform Info + Packages -->
+        <div id="header-study" class="shrink-0 flex items-center justify-between gap-2 mb-2.5"></div>
+        <div id="list-study" class="flex-1 min-h-0 overflow-y-auto gold-scroll pr-1 space-y-2"></div>
+      </section>
+
+      <!-- CARD 03: TÀI KHOẢN KHÁC -->
+      <section class="luxury-card text-ivory rounded-3xl p-4 sm:p-5 flex flex-col min-h-[480px] lg:min-h-0">
+        <!-- 1. Card Header -->
+        <div class="shrink-0 flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded-full gold-gradient-bg font-display text-[11px] font-bold tracking-wider text-obsidian">03</span>
+            <h2 class="font-display text-lg sm:text-xl font-semibold tracking-tight text-ivory">Tài khoản khác</h2>
+          </div>
+          <span id="count-other" class="px-2.5 py-0.5 rounded-full bg-[#1A1611] border border-champagne/25 font-display text-[11px] font-semibold text-champagne">
+            25
+          </span>
+        </div>
+
+        <!-- 2. Built-in Pill Navbar -->
+        <nav
+          id="nav-other"
+          class="shrink-0 max-h-[40%] overflow-y-auto gold-scroll flex flex-wrap gap-1.5 pb-3 mb-3 border-b border-champagne/15 pr-1"
+          aria-label="Chọn tài khoản khác"
+        ></nav>
+
+        <!-- 3. Active Platform Info + Packages -->
+        <div id="header-other" class="shrink-0 flex items-center justify-between gap-2 mb-2.5"></div>
+        <div id="list-other" class="flex-1 min-h-0 overflow-y-auto gold-scroll pr-1 space-y-2"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OVER LUXURY CART DRAWER
+  ========================================================== -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-gradient-to-b from-[#16130E] via-[#0B0907] to-[#080705] text-ivory shadow-2xl translate-x-full transition-transform duration-300 flex flex-col rounded-l-3xl overflow-hidden border-l border-champagne/25">
+    <!-- Drawer Header -->
+    <div class="px-6 py-4 border-b border-champagne/15 flex items-center justify-between">
+      <div>
+        <div class="text-[10px] uppercase tracking-[0.22em] text-champagne/75 font-semibold">Đơn hàng</div>
+        <h3 class="font-display text-lg font-semibold text-ivory">Giỏ hàng của bạn</h3>
+      </div>
+      <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-[#1A1611] border border-champagne/20 hover:border-champagne hover:text-champagne text-warmGray flex items-center justify-center transition cursor-pointer" aria-label="Đóng">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cartItems" class="flex-1 overflow-y-auto gold-scroll p-5 space-y-2.5"></div>
+
+    <!-- Drawer Footer -->
+    <div class="p-5 border-t border-champagne/15 bg-[#0E0B08]/90 space-y-3.5">
+      <div>
+        <label for="customerNote" class="block text-[11px] font-medium text-warmGray mb-1.5">Ghi chú / Zalo hoặc Email nhận tài khoản (tùy chọn)</label>
+        <input
+          id="customerNote"
+          type="text"
+          placeholder="VD: 0909 123 456 - email@gmail.com"
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-[#1A1611] border border-champagne/20 text-xs text-ivory placeholder:text-warmGray/60 focus:outline-none focus:border-champagne/60 transition"
+        />
+      </div>
+
+      <div class="flex items-baseline justify-between pt-1">
+        <span class="text-xs font-medium text-warmGray">Tổng thanh toán</span>
+        <span id="drawerTotal" class="font-display text-2xl font-bold gold-gradient-text">0đ</span>
+      </div>
+
+      <div class="space-y-2">
+        <button
+          id="copyOrderBtn"
+          onclick="copyOrderToClipboard()"
+          class="w-full py-3.5 rounded-full gold-gradient-bg text-obsidian font-semibold text-sm hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed shadow-lg shadow-gold/15"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+          <span id="copyBtnLabel">Sao chép đơn hàng (Zalo / Mess)</span>
+        </button>
+
+        <button
+          id="clearCartBtn"
+          onclick="clearCart()"
+          class="w-full py-2 rounded-full border border-champagne/15 text-warmGray hover:text-champagne hover:border-champagne/40 text-xs font-medium transition cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+          Xóa giỏ hàng
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hidden textarea for safe clipboard copy -->
+  <textarea id="clipboardHelper" class="sr-only" aria-hidden="true"></textarea>
+
+  <!-- LUXURY GOLD-BORDERED TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#14110C]/95 backdrop-blur-md text-ivory text-xs font-medium shadow-2xl border border-champagne/45 flex items-center gap-2 opacity-0 pointer-events-none translate-y-3 transition-all duration-200">
+    <span class="w-2 h-2 rounded-full gold-gradient-bg"></span>
+    <span id="toastText">Đã thêm vào giỏ</span>
+  </div>
+
+  <!-- =========================================================
+       DỮ LIỆU SẢN PHẨM & LOGIC ỨNG DỤNG
+  ========================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * STORE_DATA — CHỈNH SỬA TÊN, MÔ TẢ, GÓI VÀ GIÁ BÁN TẠI ĐÂY
+     * Cấu trúc đồng nhất cho cả 3 nhóm: ai (26), study (25), other (25)
+     * =====================================================================
+     */
+    const STORE_DATA = {
+      // -------------------------------------------------------------------
+      // 01. TÀI KHOẢN AI (26 NỀN TẢNG)
+      // -------------------------------------------------------------------
+      ai: [
+        {
+          id: 'chatgpt', label: 'ChatGPT', tag: 'Trợ lý AI đa năng',
+          packages: [
+            { id: 'cgpt-1m-s', name: 'Plus 1 Tháng (Cấp sẵn)', note: 'Dùng chung ổn định • Bảo hành full', price: 120000 },
+            { id: 'cgpt-1m-o', name: 'Plus 1 Tháng (Chính chủ)', note: 'Nâng trực tiếp trên email cá nhân', price: 480000 },
+            { id: 'cgpt-team', name: 'Team 1 Tháng (Riêng tư)', note: 'Không gian làm việc riêng, giới hạn cao', price: 320000 }
+          ]
+        },
+        {
+          id: 'gemini', label: 'Gemini', tag: 'Google AI + 2TB Drive',
+          packages: [
+            { id: 'gem-1m-s', name: 'Gemini AI Pro 1 Tháng', note: 'Cấp sẵn • Kèm 2TB Google Drive', price: 95000 },
+            { id: 'gem-1m-o', name: 'Gemini AI Pro Chính Chủ', note: '1 Tháng • Nâng trên Gmail của bạn', price: 190000 },
+            { id: 'gem-1y', name: 'Gemini AI Pro 1 Năm', note: 'Chính chủ • Full tính năng + 2TB Drive', price: 1490000 }
+          ]
+        },
+        {
+          id: 'claude', label: 'Claude', tag: 'Viết lách & lập trình',
+          packages: [
+            { id: 'cl-1m-s', name: 'Claude Pro 1 Tháng (Cấp sẵn)', note: 'Ổn định • Bảo hành trọn thời gian', price: 150000 },
+            { id: 'cl-1m-o', name: 'Claude Pro 1 Tháng (Chính chủ)', note: 'Tài khoản riêng tư tuyệt đối', price: 490000 },
+            { id: 'cl-3m-o', name: 'Claude Pro 3 Tháng', note: 'Chính chủ • Tiết kiệm hơn', price: 1390000 }
+          ]
+        },
+        {
+          id: 'cursor', label: 'Cursor Pro', tag: 'AI Code Editor',
+          packages: [
+            { id: 'cur-1m-s', name: 'Cursor Pro 1 Tháng (Cấp sẵn)', note: '500 fast requests • Bảo hành 1:1', price: 220000 },
+            { id: 'cur-1m-o', name: 'Cursor Pro 1 Tháng (Chính chủ)', note: 'Nâng trực tiếp tài khoản cá nhân', price: 460000 },
+            { id: 'cur-1y', name: 'Cursor Pro 1 Năm', note: 'Chính chủ • Ổn định dài hạn', price: 4500000 }
+          ]
+        },
+        {
+          id: 'grok', label: 'Grok', tag: 'xAI • Tin tức & ảnh',
+          packages: [
+            { id: 'grk-1m-s', name: 'SuperGrok 1 Tháng (Cấp sẵn)', note: 'Truy cập Grok mới nhất + tạo ảnh', price: 140000 },
+            { id: 'grk-1m-o', name: 'SuperGrok 1 Tháng (Chính chủ)', note: 'Nâng trực tiếp tài khoản X/Grok', price: 390000 }
+          ]
+        },
+        {
+          id: 'perplexity', label: 'Perplexity', tag: 'Tìm kiếm & nghiên cứu AI',
+          packages: [
+            { id: 'px-1m', name: 'Perplexity Pro 1 Tháng', note: 'Cấp sẵn • Tra cứu AI không giới hạn', price: 85000 },
+            { id: 'px-1y', name: 'Perplexity Pro 1 Năm', note: 'Chính chủ • Bảo hành 12 tháng', price: 450000 }
+          ]
+        },
+        {
+          id: 'kling', label: 'Kling AI', tag: 'Tạo video AI mượt mà',
+          packages: [
+            { id: 'klg-std', name: 'Kling Standard 1 Tháng', note: '660 Credits • Xuất video chất lượng cao', price: 190000 },
+            { id: 'klg-pro', name: 'Kling Pro 1 Tháng', note: '3000 Credits • Ưu tiên render nhanh', price: 590000 }
+          ]
+        },
+        {
+          id: 'veo3', label: 'VEO3', tag: 'Video AI kèm âm thanh',
+          packages: [
+            { id: 'veo-1m-s', name: 'VEO3 1 Tháng (Cấp sẵn)', note: 'Tạo video kèm âm thanh chân thực', price: 250000 },
+            { id: 'veo-1m-o', name: 'VEO3 Chính Chủ 1 Tháng', note: 'Tài khoản riêng • Full credits', price: 650000 }
+          ]
+        },
+        {
+          id: 'google-ultra', label: 'Google Ultra', tag: 'Gói AI cao cấp nhất',
+          packages: [
+            { id: 'gu-1m-s', name: 'Google AI Ultra 1 Tháng (Cấp sẵn)', note: 'Full tính năng AI cao cấp nhất', price: 390000 },
+            { id: 'gu-1m-o', name: 'Google AI Ultra Chính Chủ', note: '1 Tháng • Kèm dung lượng lớn', price: 1150000 }
+          ]
+        },
+        {
+          id: 'heygen', label: 'HeyGen', tag: 'Video MC ảo & dịch video',
+          packages: [
+            { id: 'hg-1m', name: 'HeyGen Creator 1 Tháng', note: 'Tạo video MC ảo không giới hạn', price: 290000 },
+            { id: 'hg-3m', name: 'HeyGen Creator 3 Tháng', note: 'Chính chủ • Xuất video 1080p', price: 820000 }
+          ]
+        },
+        {
+          id: 'elevenlabs', label: 'ElevenLabs', tag: 'Lồng tiếng & nhân bản giọng',
+          packages: [
+            { id: 'el-st', name: 'Starter 1 Tháng (30k ký tự)', note: 'Giọng đọc AI tự nhiên đa ngôn ngữ', price: 110000 },
+            { id: 'el-cr', name: 'Creator 1 Tháng (100k ký tự)', note: 'Chất lượng cao • Nhân bản giọng nói', price: 320000 }
+          ]
+        },
+        {
+          id: 'suno', label: 'SUNO', tag: 'Sáng tác nhạc bằng AI',
+          packages: [
+            { id: 'sn-pro', name: 'Suno Pro 1 Tháng (2500 Credits)', note: 'Bản quyền thương mại • Bảo hành full', price: 160000 },
+            { id: 'sn-pre', name: 'Suno Premier 1 Tháng (10k Credits)', note: 'Dành cho nhà sáng tạo nội dung', price: 480000 }
+          ]
+        },
+        {
+          id: 'leonardo', label: 'Leonardo AI', tag: 'Tạo ảnh & thiết kế AI',
+          packages: [
+            { id: 'leo-app', name: 'Apprentice 1 Tháng', note: '8500 Fast Tokens • Tạo ảnh sắc nét', price: 180000 },
+            { id: 'leo-art', name: 'Artisan 1 Tháng', note: '25000 Fast Tokens • Render nhanh', price: 420000 }
+          ]
+        },
+        {
+          id: 'higgsfield', label: 'Higgsfield', tag: 'Video chuyển động điện ảnh',
+          packages: [
+            { id: 'hf-pro', name: 'Higgsfield Pro 1 Tháng', note: 'Cấp sẵn • Tạo video chuyển động AI', price: 210000 },
+            { id: 'hf-ult', name: 'Higgsfield Ultimate 1 Tháng', note: 'Chính chủ • Full hiệu ứng điện ảnh', price: 540000 }
+          ]
+        },
+        {
+          id: 'seedance', label: 'Seedance', tag: 'Video AI tốc độ cao',
+          packages: [
+            { id: 'sd-1m', name: 'Seedance Pro 1 Tháng', note: 'Cấp sẵn • Tạo video mượt mà', price: 180000 },
+            { id: 'sd-3m', name: 'Seedance Pro 3 Tháng', note: 'Ổn định • Bảo hành trọn thời gian', price: 490000 }
+          ]
+        },
+        {
+          id: 'minimax', label: 'MiniMax', tag: 'Hailuo AI Video & Audio',
+          packages: [
+            { id: 'mm-1m', name: 'MiniMax 1 Tháng (Cấp sẵn)', note: 'Tạo video & giọng nói AI tự nhiên', price: 170000 },
+            { id: 'mm-ult', name: 'MiniMax Unlimited 1 Tháng', note: 'Chính chủ • Không giới hạn lượt tạo', price: 460000 }
+          ]
+        },
+        {
+          id: 'kimi', label: 'KIMI', tag: 'Đọc tài liệu dài & phân tích',
+          packages: [
+            { id: 'km-1m', name: 'Kimi AI Plus 1 Tháng', note: 'Xử lý văn bản dài & nghiên cứu sâu', price: 110000 },
+            { id: 'km-3m', name: 'Kimi AI Plus 3 Tháng', note: 'Tài khoản riêng • Bảo hành 1:1', price: 290000 }
+          ]
+        },
+        {
+          id: 'genspark', label: 'GenSpark', tag: 'Super Agent & Slide AI',
+          packages: [
+            { id: 'gs-1m-s', name: 'GenSpark Plus 1 Tháng', note: 'Cấp sẵn • Super Agent & tạo slide AI', price: 195000 },
+            { id: 'gs-1m-o', name: 'GenSpark Plus Chính Chủ', note: '1 Tháng • Nâng trực tiếp email', price: 450000 }
+          ]
+        },
+        {
+          id: 'lovable', label: 'Lovable', tag: 'Tạo Web App bằng AI',
+          packages: [
+            { id: 'lv-pro', name: 'Lovable Pro 1 Tháng', note: 'Xây dựng web app nhanh bằng AI', price: 280000 },
+            { id: 'lv-scale', name: 'Lovable Scale 1 Tháng', note: 'Chính chủ • Nhiều credits hơn', price: 620000 }
+          ]
+        },
+        {
+          id: 'kiro', label: 'Kiro Pro', tag: 'AI IDE lập trình thông minh',
+          packages: [
+            { id: 'kr-1m-s', name: 'Kiro Pro 1 Tháng (Cấp sẵn)', note: 'Hỗ trợ code theo spec mượt mà', price: 190000 },
+            { id: 'kr-1m-o', name: 'Kiro Pro 1 Tháng (Chính chủ)', note: 'Nâng trực tiếp tài khoản của bạn', price: 420000 }
+          ]
+        },
+        {
+          id: 'antigravity', label: 'Anti Gravity', tag: 'AI Coding Agent',
+          packages: [
+            { id: 'ag-1m', name: 'Anti Gravity Pro 1 Tháng', note: 'Cấp sẵn • Hỗ trợ coding agent', price: 210000 },
+            { id: 'ag-3m', name: 'Anti Gravity Pro 3 Tháng', note: 'Chính chủ • Bảo hành đầy đủ', price: 580000 }
+          ]
+        },
+        {
+          id: 'codex', label: 'Codex', tag: 'Trợ lý lập trình chuyên sâu',
+          packages: [
+            { id: 'cdx-1m-s', name: 'Codex Pro 1 Tháng (Cấp sẵn)', note: 'Hỗ trợ viết & review code tự động', price: 195000 },
+            { id: 'cdx-1m-o', name: 'Codex Chính Chủ 1 Tháng', note: 'Riêng tư • Hạn mức sử dụng cao', price: 470000 }
+          ]
+        },
+        {
+          id: 'opencode', label: 'OpenCode', tag: 'Đa mô hình lập trình AI',
+          packages: [
+            { id: 'oc-1m', name: 'OpenCode Pro 1 Tháng', note: 'Cấp sẵn • Hỗ trợ đa mô hình AI', price: 160000 },
+            { id: 'oc-3m', name: 'OpenCode Pro 3 Tháng', note: 'Tiết kiệm • Bảo hành trọn gói', price: 440000 }
+          ]
+        },
+        {
+          id: 'ollama', label: 'Ollama', tag: 'Chạy mô hình AI Cloud',
+          packages: [
+            { id: 'ol-1m', name: 'Ollama Cloud Pro 1 Tháng', note: 'Chạy mô hình AI tốc độ cao trên cloud', price: 175000 },
+            { id: 'ol-1y', name: 'Ollama Cloud Pro 1 Năm', note: 'Chính chủ • Ổn định dài hạn', price: 1650000 }
+          ]
+        },
+        {
+          id: 'museai', label: 'Muse AI', tag: 'Lưu trữ & tìm kiếm video AI',
+          packages: [
+            { id: 'ms-1m', name: 'Muse AI Pro 1 Tháng', note: 'Cấp sẵn • Không quảng cáo', price: 140000 },
+            { id: 'ms-1y', name: 'Muse AI Pro 1 Năm', note: 'Chính chủ • Không giới hạn băng thông', price: 1190000 }
+          ]
+        },
+        {
+          id: 'gamma', label: 'Gamma Pro', tag: 'Tạo slide thuyết trình AI',
+          packages: [
+            { id: 'gm-1m', name: 'Gamma Plus 1 Tháng', note: 'Xuất slide không watermark', price: 115000 },
+            { id: 'gm-1y', name: 'Gamma Pro 1 Năm', note: 'Chính chủ • Full tính năng cao cấp', price: 890000 }
+          ]
+        }
+      ],
+
+      // -------------------------------------------------------------------
+      // 02. HỖ TRỢ HỌC TẬP (25 NỀN TẢNG)
+      // -------------------------------------------------------------------
+      study: [
+        {
+          id: 'duolingo', label: 'Duolingo', tag: 'Học ngoại ngữ không giới hạn',
+          packages: [
+            { id: 'duo-6m', name: 'Super 6 Tháng (Chính chủ)', note: 'Nâng trực tiếp tài khoản cá nhân', price: 165000 },
+            { id: 'duo-1y', name: 'Super 1 Năm (Chính chủ)', note: 'Không quảng cáo • Tim vô hạn', price: 290000 },
+            { id: 'duo-max', name: 'Duolingo Max 1 Năm', note: 'Full tính năng AI giải thích lỗi sai', price: 590000 }
+          ]
+        },
+        {
+          id: 'super-chinese', label: 'Super Chinese', tag: 'Học tiếng Trung cùng AI',
+          packages: [
+            { id: 'sc-6m', name: 'Plus 6 Tháng', note: 'Mở khóa toàn bộ lộ trình HSK', price: 220000 },
+            { id: 'sc-1y', name: 'Plus 1 Năm (Chính chủ)', note: 'Luyện phát âm & giao tiếp AI', price: 390000 }
+          ]
+        },
+        {
+          id: 'hellochina', label: 'HelloChina', tag: 'Luyện thi HSK toàn diện',
+          packages: [
+            { id: 'hc-6m', name: 'VIP 6 Tháng', note: 'Full bài học & đề thi thử HSK', price: 185000 },
+            { id: 'hc-1y', name: 'VIP 1 Năm (Chính chủ)', note: 'Bảo hành trọn thời gian sử dụng', price: 320000 }
+          ]
+        },
+        {
+          id: 'migii', label: 'Migii', tag: 'Luyện thi JLPT / TOPIK / HSK',
+          packages: [
+            { id: 'mg-6m', name: 'Premium 6 Tháng', note: 'Chấm điểm & lộ trình cá nhân hóa', price: 160000 },
+            { id: 'mg-1y', name: 'Premium 1 Năm', note: 'Full đề thi thử & giải thích chi tiết', price: 280000 }
+          ]
+        },
+        {
+          id: 'busuu', label: 'Busuu', tag: 'Học 14 ngôn ngữ chuẩn CEFR',
+          packages: [
+            { id: 'bs-6m', name: 'Premium Plus 6 Tháng', note: 'Nhận chứng chỉ & sửa bài bản xứ', price: 175000 },
+            { id: 'bs-1y', name: 'Premium Plus 1 Năm', note: 'Chính chủ • Học offline tiện lợi', price: 310000 }
+          ]
+        },
+        {
+          id: 'lingokids', label: 'Lingokids', tag: 'Tiếng Anh tương tác cho bé',
+          packages: [
+            { id: 'lk-6m', name: 'Plus 6 Tháng', note: 'Hơn 1600+ trò chơi & bài hát', price: 195000 },
+            { id: 'lk-1y', name: 'Plus 1 Năm (Chính chủ)', note: 'Không quảng cáo • An toàn cho bé', price: 350000 }
+          ]
+        },
+        {
+          id: 'baamboozle', label: 'Baamboozle', tag: 'Trò chơi tương tác lớp học',
+          packages: [
+            { id: 'bb-6m', name: 'Baamboozle+ 6 Tháng', note: 'Tạo game không giới hạn cho giáo viên', price: 150000 },
+            { id: 'bb-1y', name: 'Baamboozle+ 1 Năm', note: 'Full chế độ chơi & thư viện ảnh', price: 260000 }
+          ]
+        },
+        {
+          id: 'turnitin', label: 'Turnitin', tag: 'Kiểm tra đạo văn & AI',
+          packages: [
+            { id: 'tn-1m', name: 'Student 1 Tháng (No Repository)', note: 'Check không lưu bài • Kèm báo cáo AI', price: 95000 },
+            { id: 'tn-3m', name: 'Student 3 Tháng (No Repository)', note: 'Không giới hạn lượt nộp bài', price: 240000 },
+            { id: 'tn-1y', name: 'Student 1 Năm', note: 'Cấp tài khoản riêng • Bảo hành full', price: 690000 }
+          ]
+        },
+        {
+          id: 'education', label: 'Education', tag: 'Ưu đãi gói sinh viên',
+          packages: [
+            { id: 'edu-mail', name: 'Mail Edu Chính Chủ', note: 'Đăng ký ưu đãi GitHub, Notion, Canva', price: 79000 },
+            { id: 'edu-pack', name: 'Combo Sinh Viên (Mail + Verify)', note: 'Hỗ trợ xác minh gói Education', price: 149000 }
+          ]
+        },
+        {
+          id: 'notion', label: 'Notion', tag: 'Ghi chú & quản lý dự án',
+          packages: [
+            { id: 'nt-plus', name: 'Notion Plus 1 Năm (Chính chủ)', note: 'Không giới hạn block & upload file', price: 240000 },
+            { id: 'nt-ai', name: 'Notion Plus + AI 1 Năm', note: 'Nâng trực tiếp email • Kèm trợ lý AI', price: 450000 }
+          ]
+        },
+        {
+          id: 'zoom', label: 'Zoom', tag: 'Họp & dạy học trực tuyến',
+          packages: [
+            { id: 'zm-1m', name: 'Zoom Pro 1 Tháng (100 người)', note: 'Họp không giới hạn 30 tiếng liên tục', price: 165000 },
+            { id: 'zm-3m', name: 'Zoom Pro 3 Tháng (Chính chủ)', note: 'Nâng trực tiếp email • Kèm Cloud Record', price: 460000 }
+          ]
+        },
+        {
+          id: 'ms365', label: 'Microsoft 365', tag: 'Office bản quyền + 1TB Cloud',
+          packages: [
+            { id: 'ms-1y-s', name: 'Microsoft 365 1 Năm (Chính chủ)', note: 'Word, Excel, PPT + 1TB OneDrive', price: 249000 },
+            { id: 'ms-1y-c', name: 'Microsoft 365 + Copilot 1 Năm', note: 'Tích hợp AI trực tiếp trong Office', price: 490000 }
+          ]
+        },
+        {
+          id: 'canva', label: 'Canva', tag: 'Thiết kế đồ họa nhanh chóng',
+          packages: [
+            { id: 'cv-1y', name: 'Canva Pro 1 Năm (Chính chủ)', note: 'Nâng trực tiếp trên email của bạn', price: 149000 },
+            { id: 'cv-edu', name: 'Canva Edu Vĩnh Viễn', note: 'Full kho tài nguyên & xóa nền AI', price: 99000 }
+          ]
+        },
+        {
+          id: 'figma', label: 'Figma', tag: 'Thiết kế UI/UX chuyên nghiệp',
+          packages: [
+            { id: 'fg-1y', name: 'Figma Professional 1 Năm', note: 'Nâng chính chủ • Không giới hạn file', price: 290000 },
+            { id: 'fg-2y', name: 'Figma Professional 2 Năm', note: 'Full Dev Mode & FigJam không giới hạn', price: 490000 }
+          ]
+        },
+        {
+          id: 'adobe-full', label: 'Adobe Full (Ps/Pr)', tag: 'Trọn bộ 20+ ứng dụng Adobe',
+          packages: [
+            { id: 'ad-1m', name: 'Creative Cloud 1 Tháng', note: 'Ps, Pr, Ae, Lr • 100GB Cloud + Firefly', price: 180000 },
+            { id: 'ad-3m', name: 'Creative Cloud 3 Tháng', note: 'Chính chủ • Cài tối đa 2 thiết bị', price: 490000 },
+            { id: 'ad-1y', name: 'Creative Cloud 1 Năm', note: 'Ổn định • Bảo hành trọn thời gian', price: 1450000 }
+          ]
+        },
+        {
+          id: 'adobe-team', label: 'Adobe Team (Ai)', tag: 'Bản quyền doanh nghiệp ổn định',
+          packages: [
+            { id: 'adt-3m', name: 'Adobe Team 3 Tháng (Chính chủ)', note: 'Nâng email riêng • 1TB Cloud', price: 420000 },
+            { id: 'adt-1y', name: 'Adobe Team 1 Năm (Chính chủ)', note: 'Full 20+ app + Generative Fill AI', price: 1290000 }
+          ]
+        },
+        {
+          id: 'capcut', label: 'CapCut', tag: 'Dựng video 4K không logo',
+          packages: [
+            { id: 'cc-1m', name: 'CapCut Pro 1 Tháng (Cấp sẵn)', note: 'Dùng trên PC & Mobile • Full hiệu ứng', price: 69000 },
+            { id: 'cc-1y', name: 'CapCut Pro 1 Năm (Chính chủ)', note: 'Nâng trực tiếp tài khoản cá nhân', price: 590000 }
+          ]
+        },
+        {
+          id: 'freepik', label: 'Freepik', tag: 'Kho vector, PSD, ảnh & AI',
+          packages: [
+            { id: 'fp-1m', name: 'Freepik Premium 1 Tháng', note: 'Tải 100 file/ngày • Không cần ghi nguồn', price: 85000 },
+            { id: 'fp-1y', name: 'Freepik Premium 1 Năm', note: 'Cấp sẵn • Kèm công cụ Pikaso AI', price: 590000 }
+          ]
+        },
+        {
+          id: 'envato', label: 'Envato', tag: 'Tài nguyên đồ họa & video',
+          packages: [
+            { id: 'ev-1m', name: 'Envato Elements 1 Tháng', note: 'Tải không giới hạn template, font, nhạc', price: 99000 },
+            { id: 'ev-3m', name: 'Envato Elements 3 Tháng', note: 'Ổn định • Bảo hành trọn thời gian', price: 265000 }
+          ]
+        },
+        {
+          id: 'autodesk', label: 'Autodesk', tag: 'AutoCAD, Revit, 3dsMax, Maya',
+          packages: [
+            { id: 'at-1y', name: 'Autodesk All Apps 1 Năm', note: 'Nâng chính chủ trên email cá nhân', price: 390000 },
+            { id: 'at-3y', name: 'Autodesk All Apps 3 Năm', note: 'Bản quyền đầy đủ • Cài đặt trực tiếp', price: 890000 }
+          ]
+        },
+        {
+          id: 'github', label: 'GitHub', tag: 'GitHub Pro & Copilot AI',
+          packages: [
+            { id: 'gh-pro', name: 'GitHub Pro 1 Năm (Chính chủ)', note: 'Kèm Student Pack & ưu đãi Dev', price: 190000 },
+            { id: 'gh-cop', name: 'GitHub Pro + Copilot 1 Năm', note: 'Trợ lý code AI trực tiếp trên VS Code', price: 390000 }
+          ]
+        },
+        {
+          id: 'aws', label: 'AWS', tag: 'Hạ tầng Cloud Amazon',
+          packages: [
+            { id: 'aws-free', name: 'AWS Account Verified', note: 'Đã xác minh • Sẵn sàng triển khai', price: 290000 },
+            { id: 'aws-crd', name: 'AWS Account kèm Credit', note: 'Kèm gói credit học tập & dự án', price: 490000 }
+          ]
+        },
+        {
+          id: 'tradingview', label: 'TradingView', tag: 'Phân tích kỹ thuật & biểu đồ',
+          packages: [
+            { id: 'tv-ess', name: 'Essential 1 Tháng', note: '5 chỉ báo/biểu đồ • Không quảng cáo', price: 140000 },
+            { id: 'tv-pre', name: 'Premium 1 Tháng', note: '25 chỉ báo • 400 cảnh báo thời gian thực', price: 240000 }
+          ]
+        },
+        {
+          id: 'email-edu-pro', label: 'Email Edu/Pro', tag: 'Email sạch & độ tin cậy cao',
+          packages: [
+            { id: 'em-edu', name: 'Email Edu (Mỹ / VN)', note: 'Đổi mật khẩu riêng • Nhận mã nhanh', price: 79000 },
+            { id: 'em-pro', name: 'Gmail / Outlook Cổ (Pro)', note: 'Tạo lâu năm • Độ trust cao, bền bỉ', price: 45000 }
+          ]
+        },
+        {
+          id: 'wink', label: 'Wink', tag: 'Làm nét & khôi phục video 4K',
+          packages: [
+            { id: 'wk-1m', name: 'Wink VIP 1 Tháng', note: 'Làm nét video 4K, xóa vật thể AI', price: 65000 },
+            { id: 'wk-1y', name: 'Wink VIP 1 Năm', note: 'Bảo hành đầy đủ • Dùng ổn định', price: 490000 }
+          ]
+        }
+      ],
+
+      // -------------------------------------------------------------------
+      // 03. TÀI KHOẢN KHÁC (25 NỀN TẢNG)
+      // -------------------------------------------------------------------
+      other: [
+        {
+          id: 'youtube', label: 'YouTube', tag: 'Xem video & nghe nhạc không QC',
+          packages: [
+            { id: 'yt-6m', name: 'YouTube Premium 6 Tháng', note: 'Chính chủ • Kèm YouTube Music', price: 210000 },
+            { id: 'yt-1y', name: 'YouTube Premium 1 Năm', note: 'Nâng trực tiếp Gmail • Bảo hành full', price: 390000 }
+          ]
+        },
+        {
+          id: 'netflix', label: 'Netflix', tag: 'Phim 4K Ultra HD bản quyền',
+          packages: [
+            { id: 'nf-1m', name: 'Netflix 4K 1 Tháng (Profile riêng)', note: 'Có mã PIN riêng • Xem mượt trên TV/ĐT', price: 75000 },
+            { id: 'nf-3m', name: 'Netflix 4K 3 Tháng (Profile riêng)', note: 'Ổn định • Bảo hành lỗi hộ gia đình', price: 210000 },
+            { id: 'nf-6m', name: 'Netflix 4K 6 Tháng', note: 'Tiết kiệm • Hỗ trợ nhanh 24/7', price: 390000 }
+          ]
+        },
+        {
+          id: 'spotify', label: 'Spotify', tag: 'Nghe nhạc chất lượng cao',
+          packages: [
+            { id: 'sp-6m', name: 'Spotify Premium 6 Tháng', note: 'Nâng chính chủ • Giữ nguyên playlist', price: 160000 },
+            { id: 'sp-1y', name: 'Spotify Premium 1 Năm', note: 'Không quảng cáo • Tải nhạc offline', price: 290000 }
+          ]
+        },
+        {
+          id: 'fpt-play', label: 'FPT Play', tag: 'Bóng đá, phim bộ & truyền hình',
+          packages: [
+            { id: 'fpt-1m', name: 'FPT Play SVIP 1 Tháng', note: 'Xem C1, HBO Go & phim chiếu rạp', price: 55000 },
+            { id: 'fpt-6m', name: 'FPT Play SVIP 6 Tháng', note: 'Đăng nhập TV, điện thoại mượt mà', price: 280000 }
+          ]
+        },
+        {
+          id: 'tv360', label: 'TV360', tag: 'Truyền hình & thể thao Viettel',
+          packages: [
+            { id: 't360-1m', name: 'TV360 VIP 1 Tháng', note: 'Full kênh thể thao & phim đặc sắc', price: 49000 },
+            { id: 't360-6m', name: 'TV360 VIP 6 Tháng', note: 'Không quảng cáo • Xem trên nhiều thiết bị', price: 245000 }
+          ]
+        },
+        {
+          id: 'dramawave', label: 'DramaWave', tag: 'Phim ngắn giải trí không QC',
+          packages: [
+            { id: 'dw-1m', name: 'DramaWave VIP 1 Tháng', note: 'Mở khóa toàn bộ tập phim hot', price: 65000 },
+            { id: 'dw-3m', name: 'DramaWave VIP 3 Tháng', note: 'Xem không giới hạn • Bảo hành full', price: 175000 }
+          ]
+        },
+        {
+          id: 'soundcloud', label: 'SoundCloud', tag: 'Nhạc remix & indie chất lượng cao',
+          packages: [
+            { id: 'sc-1m', name: 'SoundCloud Go+ 1 Tháng', note: 'Nghe nhạc không quảng cáo, tải offline', price: 59000 },
+            { id: 'sc-6m', name: 'SoundCloud Go+ 6 Tháng', note: 'Âm thanh chất lượng cao • Ổn định', price: 290000 }
+          ]
+        },
+        {
+          id: 'streaming-combo', label: 'Streaming Combo', tag: 'Tiết kiệm đa nền tảng giải trí',
+          packages: [
+            { id: 'str-1m', name: 'Combo 1 Tháng (Netflix + YT + Spotify)', note: 'Trọn bộ giải trí giá siêu hời', price: 149000 },
+            { id: 'str-3m', name: 'Combo 3 Tháng (Netflix + YT + FPT)', note: 'Bảo hành đầy đủ cả 3 nền tảng', price: 399000 }
+          ]
+        },
+        {
+          id: 'telegram', label: 'Telegram', tag: 'Tải tốc độ cao & không QC',
+          packages: [
+            { id: 'tg-3m', name: 'Telegram Premium 3 Tháng', note: 'Nâng chính chủ qua Gift • An toàn 100%', price: 280000 },
+            { id: 'tg-1y', name: 'Telegram Premium 1 Năm', note: 'Chính chủ • Upload file 4GB, dịch tin nhắn', price: 890000 }
+          ]
+        },
+        {
+          id: 'discord', label: 'Discord', tag: 'Nitro Full & Server Boosts',
+          packages: [
+            { id: 'dc-1m', name: 'Discord Nitro Full 1 Tháng', note: 'Kèm 2 Server Boosts • Stream 4K 60fps', price: 135000 },
+            { id: 'dc-1y', name: 'Discord Nitro Full 1 Năm', note: 'Nâng chính chủ • Bảo hành trọn năm', price: 1190000 }
+          ]
+        },
+        {
+          id: 'zalo', label: 'Zalo', tag: 'Zalo Business & Cloud lưu trữ',
+          packages: [
+            { id: 'zl-biz', name: 'Zalo Business Pro 1 Năm', note: 'Mở rộng danh bạ & tin nhắn nhanh', price: 199000 },
+            { id: 'zl-cld', name: 'Zalo zCloud 1 Năm', note: 'Lưu trữ tin nhắn & hình ảnh an toàn', price: 290000 }
+          ]
+        },
+        {
+          id: 'reddit', label: 'Reddit', tag: 'Tài khoản cổ & Karma cao',
+          packages: [
+            { id: 'rd-age', name: 'Reddit Tài Khoản Cổ (1-3 Năm)', note: 'Sạch, đổi được email & mật khẩu', price: 89000 },
+            { id: 'rd-krm', name: 'Reddit Karma Cao (1000+)', note: 'Sẵn sàng đăng bài trên các subreddit lớn', price: 165000 }
+          ]
+        },
+        {
+          id: 'tinder', label: 'Tinder', tag: 'Quẹt vô hạn & xem ai thích bạn',
+          packages: [
+            { id: 'td-gld', name: 'Tinder Gold 1 Tháng', note: 'Xem ai thích bạn • 5 Super Likes/tuần', price: 145000 },
+            { id: 'td-plt', name: 'Tinder Platinum 1 Tháng', note: 'Ưu tiên hiển thị • Nhắn tin trước khi match', price: 220000 }
+          ]
+        },
+        {
+          id: 'meitu', label: 'Meitu', tag: 'Chỉnh ảnh & làm đẹp AI',
+          packages: [
+            { id: 'mt-1m', name: 'Meitu VIP 1 Tháng', note: 'Full bộ lọc, chỉnh dáng & làm nét AI', price: 59000 },
+            { id: 'mt-1y', name: 'Meitu VIP 1 Năm', note: 'Dùng ổn định trên iOS & Android', price: 420000 }
+          ]
+        },
+        {
+          id: 'icloud', label: 'iCloud', tag: 'Mở rộng dung lượng Apple',
+          packages: [
+            { id: 'ic-200', name: 'iCloud+ 200GB (1 Tháng)', note: 'Nâng trực tiếp Apple ID chính chủ', price: 59000 },
+            { id: 'ic-2tb', name: 'iCloud+ 2TB (1 Tháng)', note: 'Lưu ảnh & backup thoải mái, chia sẻ Family', price: 189000 }
+          ]
+        },
+        {
+          id: 'xbox', label: 'Xbox', tag: 'Chơi 100+ game bản quyền',
+          packages: [
+            { id: 'xb-1m', name: 'Xbox Game Pass Ultimate 1 Tháng', note: 'Chơi trên PC & Xbox • Kèm EA Play', price: 115000 },
+            { id: 'xb-3m', name: 'Xbox Game Pass Ultimate 3 Tháng', note: 'Chính chủ • Bảo hành trọn thời gian', price: 320000 }
+          ]
+        },
+        {
+          id: 'kaspersky', label: 'Kaspersky', tag: 'Diệt virus & bảo vệ thiết bị',
+          packages: [
+            { id: 'kp-std', name: 'Kaspersky Standard 1 Năm (1 TB)', note: 'Key bản quyền kích hoạt chính chủ', price: 129000 },
+            { id: 'kp-pls', name: 'Kaspersky Plus 1 Năm (1 TB)', note: 'Kèm VPN không giới hạn & quản lý mật khẩu', price: 179000 }
+          ]
+        },
+        {
+          id: 'nord-vpn', label: 'Nord VPN', tag: 'VPN tốc độ cao & bảo mật',
+          packages: [
+            { id: 'nv-6m', name: 'NordVPN 6 Tháng', note: 'Hơn 6000 server toàn cầu • Ổn định', price: 115000 },
+            { id: 'nv-1y', name: 'NordVPN 1 Năm', note: 'Dùng đa thiết bị • Bảo hành 1:1', price: 195000 }
+          ]
+        },
+        {
+          id: 'surfshark', label: 'Surfshark', tag: 'VPN không giới hạn thiết bị',
+          packages: [
+            { id: 'ss-6m', name: 'Surfshark VPN 6 Tháng', note: 'Chặn quảng cáo & đổi IP mượt mà', price: 105000 },
+            { id: 'ss-1y', name: 'Surfshark VPN 1 Năm', note: 'Tốc độ cao • Bảo hành trọn gói', price: 185000 }
+          ]
+        },
+        {
+          id: 'hma-vpn', label: 'HMA VPN', tag: 'Đổi IP 190+ quốc gia',
+          packages: [
+            { id: 'hma-1m', name: 'HMA VPN 1 Tháng', note: 'Key kích hoạt nhanh • Ổn định', price: 45000 },
+            { id: 'hma-1y', name: 'HMA VPN 1 Năm', note: 'Hỗ trợ Windows, Mac, iOS, Android', price: 240000 }
+          ]
+        },
+        {
+          id: 'ovpn', label: 'OVPN', tag: 'VPN ẩn danh bảo mật cao',
+          packages: [
+            { id: 'ov-1m', name: 'OVPN 1 Tháng', note: 'Chính sách No-Logs • Tốc độ ổn định', price: 65000 },
+            { id: 'ov-6m', name: 'OVPN 6 Tháng', note: 'Hỗ trợ WireGuard & OpenVPN', price: 320000 }
+          ]
+        },
+        {
+          id: 'vpn-tools', label: 'VPN Tools', tag: 'ExpressVPN / PIA / Mullvad',
+          packages: [
+            { id: 'vt-exp', name: 'ExpressVPN 1 Tháng', note: 'Tốc độ cực nhanh • Vượt tường lửa tốt', price: 69000 },
+            { id: 'vt-pia', name: 'PIA / Mullvad VPN 1 Tháng', note: 'Chuyên dụng ẩn danh & bảo mật', price: 65000 }
+          ]
+        },
+        {
+          id: 'proxy-dan-cu', label: 'Proxy Dân Cư', tag: 'IP sạch Việt Nam / US / EU',
+          packages: [
+            { id: 'px-vn', name: 'Proxy Dân Cư VN 1 Tháng', note: 'IP sạch 100% • Tốc độ cao, băng thông rộng', price: 89000 },
+            { id: 'px-us', name: 'Proxy Dân Cư US/EU 1 Tháng', note: 'Hỗ trợ HTTP/SOCKS5 • Nuôi tài khoản mượt', price: 129000 }
+          ]
+        },
+        {
+          id: 'gpm-login', label: 'GPM Login', tag: 'Quản lý đa hồ sơ trình duyệt',
+          packages: [
+            { id: 'gpm-1m', name: 'GPM Login Pro 1 Tháng', note: 'Tạo & quản lý hàng loạt profile sạch', price: 249000 },
+            { id: 'gpm-3m', name: 'GPM Login Pro 3 Tháng', note: 'Ổn định • Hỗ trợ kỹ thuật nhanh chóng', price: 690000 }
+          ]
+        },
+        {
+          id: 'hot-promo', label: 'Hot Promo', tag: 'Combo ưu đãi bán chạy nhất',
+          packages: [
+            { id: 'hp-work', name: 'Combo Làm Việc (ChatGPT + Canva)', note: '1 Tháng ChatGPT Plus + 1 Năm Canva Pro', price: 239000 },
+            { id: 'hp-ent', name: 'Combo Giải Trí (YouTube + Spotify)', note: '6 Tháng chính chủ cả 2 nền tảng', price: 339000 }
+          ]
+        }
+      ]
+    };
+
+    // =====================================================================
+    // UNIFIED LUXURY BLACK & GOLD THEME FOR ALL 3 CARDS
+    // =====================================================================
+    const LUXURY_THEME = {
+      pillActive: 'gold-pill-active font-semibold',
+      pillInactive: 'bg-[#1A1611] text-ivory/80 border border-champagne/15 hover:border-champagne/55 hover:text-ivory',
+      dotClass: 'gold-gradient-bg',
+      titleClass: 'text-ivory',
+      tagClass: 'text-warmGray',
+      pkgBox: 'bg-[#18140F]/90 hover:bg-[#1E1912] border-champagne/15 hover:border-champagne/35',
+      pkgName: 'text-ivory',
+      pkgNote: 'text-warmGray',
+      pkgPrice: 'gold-gradient-text',
+      addBtn: 'bg-transparent border border-champagne/45 text-champagne hover:border-transparent hover:bg-gradient-to-br hover:from-[#FFF3C4] hover:via-[#F4E18E] hover:to-[#D4AF37] hover:text-obsidian',
+      emptyText: 'text-warmGray/70'
+    };
+
+    // =====================================================================
+    // APPLICATION STATE
+    // =====================================================================
+    const activeIds = {
+      ai: STORE_DATA.ai[0].id,
+      study: STORE_DATA.study[0].id,
+      other: STORE_DATA.other[0].id
+    };
+    let searchQuery = '';
+    let cart = []; // [{ key, title, subtitle, price, qty }]
+    let toastTimer = null;
+
+    function formatVND(num) {
+      return num.toLocaleString('vi-VN') + 'đ';
+    }
+
+    function normalizeText(str) {
+      return String(str)
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // =====================================================================
+    // GLOBAL SEARCH (Accent-insensitive, auto-selects first match)
+    // =====================================================================
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderAllCards();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('globalSearch');
+      input.value = '';
+      handleSearch('');
+      input.focus();
+    }
+
+    // =====================================================================
+    // UNIFIED CARD RENDERER FOR ALL 3 CATEGORIES
+    // =====================================================================
+    function renderCategoryCard(catKey) {
+      const platforms = STORE_DATA[catKey];
+      const theme = LUXURY_THEME;
+
+      const countEl = document.getElementById(`count-${catKey}`);
+      const navEl = document.getElementById(`nav-${catKey}`);
+      const headerEl = document.getElementById(`header-${catKey}`);
+      const listEl = document.getElementById(`list-${catKey}`);
+
+      const q = normalizeText(searchQuery);
+      const filtered = q
+        ? platforms.filter(p =>
+            normalizeText(p.label).includes(q) ||
+            normalizeText(p.tag || '').includes(q) ||
+            p.packages.some(pkg => normalizeText(pkg.name).includes(q) || normalizeText(pkg.note).includes(q))
+          )
+        : platforms;
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        navEl.innerHTML = `<div class="text-xs ${theme.emptyText} py-1">Không tìm thấy nền tảng phù hợp.</div>`;
+        headerEl.innerHTML = '';
+        listEl.innerHTML = `
+          <div class="h-full flex items-center justify-center text-center py-8 text-xs ${theme.emptyText}">
+            Thử từ khóa khác để tìm nhanh.
+          </div>
+        `;
+        return;
+      }
+
+      // Auto-select first matching platform if current active is filtered out
+      if (!filtered.some(p => p.id === activeIds[catKey])) {
+        activeIds[catKey] = filtered[0].id;
+      }
+
+      // Render Pill Navbar
+      navEl.innerHTML = filtered.map(platform => {
+        const isActive = platform.id === activeIds[catKey];
+        const cls = isActive ? theme.pillActive : theme.pillInactive;
+        return `
+          <button
+            onclick="selectPlatform('${catKey}', '${platform.id}')"
+            class="px-2.5 py-1 rounded-full text-[11px] leading-tight transition cursor-pointer ${cls}"
+          >
+            ${platform.label}
+          </button>
+        `;
+      }).join('');
+
+      // Render Active Platform Header
+      const current = filtered.find(p => p.id === activeIds[catKey]);
+      headerEl.innerHTML = `
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-1.5 h-1.5 rounded-full ${theme.dotClass} shrink-0"></span>
+          <span class="font-display font-semibold text-sm ${theme.titleClass} truncate">${current.label}</span>
+          <span class="text-[11px] ${theme.tagClass} truncate hidden sm:inline">• ${current.tag}</span>
+        </div>
+        <span class="text-[11px] ${theme.tagClass} shrink-0">${current.packages.length} gói</span>
+      `;
+
+      // Render Packages List
+      listEl.innerHTML = current.packages.map(pkg => `
+        <div class="rounded-2xl border ${theme.pkgBox} px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition">
+          <div class="min-w-0">
+            <div class="font-display font-semibold text-[13px] sm:text-sm ${theme.pkgName} truncate">
+              ${pkg.name}
+            </div>
+            <div class="text-[11px] ${theme.pkgNote} truncate mt-0.5">
+              ${pkg.note}
+            </div>
+          </div>
+
+          <div class="shrink-0 flex items-center gap-2.5">
+            <div class="font-display font-bold text-sm ${theme.pkgPrice}">
+              ${formatVND(pkg.price)}
+            </div>
+            <button
+              onclick="addToCart('${catKey}-${pkg.id}', '${escapeAttr(current.label + ' — ' + pkg.name)}', '${escapeAttr(pkg.note)}', ${pkg.price}, this)"
+              class="w-7 h-7 rounded-full ${theme.addBtn} flex items-center justify-center transition active:scale-90 cursor-pointer"
+              aria-label="Thêm ${escapeAttr(pkg.name)}"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectPlatform(catKey, id) {
+      activeIds[catKey] = id;
+      renderCategoryCard(catKey);
+    }
+
+    function renderAllCards() {
+      renderCategoryCard('ai');
+      renderCategoryCard('study');
+      renderCategoryCard('other');
+    }
+
+    // =====================================================================
+    // CART LOGIC
+    // =====================================================================
+    function addToCart(key, title, subtitle, price, btnEl) {
+      const existing = cart.find(c => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key, title, subtitle, price, qty: 1 });
+      }
+      renderCart();
+      showToast(`Đã thêm ${title}`);
+
+      // Subtle visual feedback on the '+' button
+      if (btnEl) {
+        btnEl.classList.add('scale-110');
+        setTimeout(() => btnEl.classList.remove('scale-110'), 160);
+      }
+    }
+
+    function updateQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      cart = [];
+      renderCart();
+      showToast('Đã xóa toàn bộ giỏ hàng');
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmt = getCartTotal();
+
+      document.getElementById('topCartCount').textContent = totalQty;
+      document.getElementById('topCartTotal').textContent = formatVND(totalAmt);
+      document.getElementById('drawerTotal').textContent = formatVND(totalAmt);
+      document.getElementById('copyOrderBtn').disabled = cart.length === 0;
+      document.getElementById('clearCartBtn').disabled = cart.length === 0;
+
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-2.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#1A1611] border border-champagne/20 flex items-center justify-center text-champagne/60">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+            </div>
+            <div class="font-display font-semibold text-sm text-ivory">Giỏ hàng trống</div>
+            <p class="text-xs text-warmGray">Chọn nền tảng và bấm dấu + để thêm gói vào đơn.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="rounded-2xl bg-[#18140F] border border-champagne/18 p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-display font-semibold text-sm text-ivory truncate">${item.title}</div>
+              <div class="text-[11px] text-warmGray truncate">${item.subtitle}</div>
+            </div>
+            <button onclick="removeItem(${idx})" class="text-warmGray hover:text-champagne p-1 transition cursor-pointer" aria-label="Xóa">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-champagne/12">
+            <div class="flex items-center gap-1.5 bg-[#0F0C09] rounded-full p-0.5 border border-champagne/20">
+              <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded-full hover:bg-champagne/15 text-ivory text-xs font-semibold cursor-pointer">−</button>
+              <span class="w-5 text-center text-xs font-semibold text-ivory">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded-full hover:bg-champagne/15 text-ivory text-xs font-semibold cursor-pointer">+</button>
+            </div>
+            <div class="font-display font-bold text-sm gold-gradient-text">${formatVND(item.price * item.qty)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cartOverlay');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          overlay.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        });
+      } else {
+        overlay.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 250);
+      }
+    }
+
+    function copyOrderToClipboard() {
+      if (cart.length === 0) return;
+      const note = document.getElementById('customerNote').value.trim();
+
+      const lines = cart.map((item, i) =>
+        `${i + 1}. ${item.title} (${item.subtitle}) x${item.qty}: ${formatVND(item.price * item.qty)}`
+      );
+
+      const text = [
+        'ĐƠN ĐẶT TÀI KHOẢN — LUXE ACC',
+        '----------------------------',
+        ...lines,
+        '----------------------------',
+        `TỔNG CỘNG: ${formatVND(getCartTotal())}`,
+        note ? `Liên hệ / Ghi chú: ${note}` : ''
+      ].filter(Boolean).join('\n');
+
+      const helper = document.getElementById('clipboardHelper');
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copyBtnLabel');
+        label.textContent = 'Đã sao chép đơn hàng!';
+        showToast('Đã sao chép đơn hàng');
+        setTimeout(() => {
+          label.textContent = 'Sao chép đơn hàng (Zalo / Mess)';
+        }, 2000);
+      } catch (e) {
+        showToast('Không thể sao chép tự động.');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllCards();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
